@@ -98,6 +98,6 @@ publishing {
 	}
 }
 
-tasks.named('jar', Jar).configure {
+tasks.named('remapJar').configure {
 	archiveFileName = "${mod_id}-${mod_version}-Fabric-${minecraft_version}.jar"
 }
