@@ -2,6 +2,7 @@ package com.blackmoss.fullscreenrecipebrowse.client.screen;
 
 import mezz.jei.api.gui.handlers.IGuiProperties;
 import net.minecraft.client.gui.screens.Screen;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Objects;
 
@@ -15,32 +16,39 @@ public record FullScreenGuiProperties(
     }
 
     @Override
-    public int guiLeft() {
-        return 0;
+    public @NonNull Class<? extends Screen> getScreenClass() {
+        return screenClass;
+    }
+
+    // JEI 15 crops the ingredient area by guiLeft + guiXSize. For fullscreen that must be 0,
+    // while validation still requires a positive gui size.
+    @Override
+    public int getGuiLeft() {
+        return -1;
     }
 
     @Override
-    public int guiTop() {
-        return 0;
+    public int getGuiTop() {
+        return -1;
     }
 
     @Override
-    public int guiXSize() {
+    public int getGuiXSize() {
+        return 1;
+    }
+
+    @Override
+    public int getGuiYSize() {
+        return 1;
+    }
+
+    @Override
+    public int getScreenWidth() {
         return screenWidth;
     }
 
     @Override
-    public int guiYSize() {
+    public int getScreenHeight() {
         return screenHeight;
-    }
-
-    @Override
-    public int guiRight() {
-        return 0;
-    }
-
-    @Override
-    public int guiBottom() {
-        return 0;
     }
 }

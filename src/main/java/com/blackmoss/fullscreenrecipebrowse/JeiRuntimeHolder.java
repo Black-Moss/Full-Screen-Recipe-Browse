@@ -7,19 +7,18 @@ import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.resources.ResourceLocation;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.NotNull;
 
 @JeiPlugin
 public final class JeiRuntimeHolder implements IModPlugin {
-    private static @Nullable IJeiRuntime runtime;
+    private static IJeiRuntime runtime;
 
-    public static @Nullable IJeiRuntime getRuntime() {
+    public static IJeiRuntime getRuntime() {
         return runtime;
     }
 
     @Override
-    public void onRuntimeAvailable(@NonNull IJeiRuntime jeiRuntime) {
+    public void onRuntimeAvailable(@NotNull IJeiRuntime jeiRuntime) {
         runtime = jeiRuntime;
     }
 
@@ -29,12 +28,12 @@ public final class JeiRuntimeHolder implements IModPlugin {
     }
 
     @Override
-    public @NonNull ResourceLocation getPluginUid() {
+    public @NotNull ResourceLocation getPluginUid() {
         return FullScreenRecipeBrowse.identifier("jei_runtime_holder");
     }
 
     @Override
-    public void registerGuiHandlers(@NonNull IGuiHandlerRegistration registration) {
+    public void registerGuiHandlers(@NotNull IGuiHandlerRegistration registration) {
         registration.addGuiScreenHandler(
                 FullScreenBrowseScreen.class,
                 screen -> new FullScreenGuiProperties(FullScreenBrowseScreen.class, screen.width, screen.height));

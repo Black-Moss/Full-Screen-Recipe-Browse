@@ -1,21 +1,27 @@
 package com.blackmoss.fullscreenrecipebrowse.client;
 
-import com.blackmoss.fullscreenrecipebrowse.FullScreenRecipeBrowse;
 import com.blackmoss.fullscreenrecipebrowse.client.screen.FullScreenBrowseScreen;
 import mezz.jei.common.util.ImmutableRect2i;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
+@SuppressWarnings("removal")
 public final class BrowseButton {
     public static final int SHIFT = 22;
     private static final int BUTTON_SIZE = 20;
-    private static final ResourceLocation BACKGROUND = ResourceLocation.fromNamespaceAndPath("jei", "button_enabled_v2");
-    private static final ResourceLocation BACKGROUND_HIGHLIGHT = ResourceLocation.fromNamespaceAndPath("jei", "button_highlight_v2");
-    private static final ResourceLocation ICON = FullScreenRecipeBrowse.identifier("icon/open_browser");
+    private static final ResourceLocation JEI_ATLAS =
+            new ResourceLocation("jei", "textures/atlas/gui.png");
+    private static final ResourceLocation BACKGROUND =
+            new ResourceLocation("jei", "button_enabled");
+    private static final ResourceLocation BACKGROUND_HIGHLIGHT =
+            new ResourceLocation("jei", "button_highlight");
+    private static final ResourceLocation ICON = new ResourceLocation("jei", "icon/open_browser");
 
     private static ImmutableRect2i area = ImmutableRect2i.EMPTY;
 
@@ -43,9 +49,14 @@ public final class BrowseButton {
             return;
         }
         boolean hovered = area.contains(mouseX, mouseY);
-        ResourceLocation background = hovered ? BACKGROUND_HIGHLIGHT : BACKGROUND;
-        graphics.blitSprite(background, area.x(), area.y(), BUTTON_SIZE, BUTTON_SIZE);
-        graphics.blitSprite(ICON, area.x() + 2, area.y() + 2, 16, 16);
+        ResourceLocation backgroundId = hovered ? BACKGROUND_HIGHLIGHT : BACKGROUND;
+        TextureAtlas atlas = (TextureAtlas) Minecraft.getInstance()
+                .getTextureManager()
+                .getTexture(JEI_ATLAS);
+        TextureAtlasSprite background = atlas.getSprite(backgroundId);
+        TextureAtlasSprite icon = atlas.getSprite(ICON);
+        graphics.blit(area.x(), area.y(), 0, BUTTON_SIZE, BUTTON_SIZE, background);
+        graphics.blit(area.x() + 2, area.y() + 2, 0, 16, 16, icon);
         if (hovered) {
             graphics.renderTooltip(
                     Minecraft.getInstance().font,

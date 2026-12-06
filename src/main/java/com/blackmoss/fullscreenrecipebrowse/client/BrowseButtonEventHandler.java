@@ -4,14 +4,14 @@ import com.blackmoss.fullscreenrecipebrowse.FullScreenRecipeBrowse;
 import com.blackmoss.fullscreenrecipebrowse.JeiRuntimeHolder;
 import com.blackmoss.fullscreenrecipebrowse.client.screen.FullScreenBrowseScreen;
 import mezz.jei.api.runtime.IJeiRuntime;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import org.lwjgl.glfw.GLFW;
 
-@EventBusSubscriber(modid = FullScreenRecipeBrowse.MODID, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = FullScreenRecipeBrowse.MODID, value = Dist.CLIENT)
 public final class BrowseButtonEventHandler {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onRenderForeground(ScreenEvent.Render.Post event) {

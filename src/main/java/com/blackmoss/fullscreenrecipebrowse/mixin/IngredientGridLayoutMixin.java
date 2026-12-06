@@ -10,7 +10,6 @@ import org.spongepowered.asm.mixin.Overwrite;
 
 @Mixin(IngredientGridLayout.class)
 public final class IngredientGridLayoutMixin {
-    // JEI 19.70 has no LocalVariableTable, so @ModifyVariable cannot reach the local columns/rows.
     @Overwrite
     public static ImmutableSize2i calculateSize(
             IIngredientGridConfig config,

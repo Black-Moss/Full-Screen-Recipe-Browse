@@ -20,12 +20,12 @@ public abstract class BookmarkOverlayMixin {
     private static final int BUTTON_SIZE = 20;
 
     @Inject(method = "updateBounds", at = @At("HEAD"))
-    private static void placeBrowseButton(
+    private void placeBrowseButton(
             IGuiProperties guiProperties,
             Set<ImmutableRect2i> guiExclusionAreas,
             CallbackInfo ci) {
-        int left = Math.max(0, guiProperties.guiLeft());
-        int height = guiProperties.screenHeight();
+        int left = Math.max(0, guiProperties.getGuiLeft());
+        int height = guiProperties.getScreenHeight();
         int x = BORDER_MARGIN + BrowseButton.SHIFT * 2;
         if (left < x + BUTTON_SIZE || height < BORDER_MARGIN + BUTTON_SIZE) {
             BrowseButton.clear();
