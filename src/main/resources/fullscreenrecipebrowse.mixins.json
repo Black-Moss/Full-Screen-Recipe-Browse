@@ -3,11 +3,11 @@
   "package": "com.blackmoss.fullscreenrecipebrowse.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "BookmarkOverlayMixin",
     "IngredientGridLayoutMixin",
-    "IngredientListOverlayLayoutMixin",
     "IngredientGridWithNavigationLayoutMixin",
-    "RecipesGuiMixin",
-    "BookmarkOverlayMixin"
+    "IngredientListOverlayLayoutMixin",
+    "RecipesGuiMixin"
   ],
   "injectors": {
     "defaultRequire": 1
