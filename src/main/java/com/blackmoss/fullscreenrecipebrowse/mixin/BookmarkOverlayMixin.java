@@ -5,6 +5,7 @@ import mezz.jei.api.gui.handlers.IGuiProperties;
 import mezz.jei.common.util.ImmutableRect2i;
 import mezz.jei.gui.overlay.bookmarks.BookmarkOverlay;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -13,7 +14,9 @@ import java.util.Set;
 
 @Mixin(BookmarkOverlay.class)
 public abstract class BookmarkOverlayMixin {
+    @Unique
     private static final int BORDER_MARGIN = 6;
+    @Unique
     private static final int BUTTON_SIZE = 20;
 
     @Inject(method = "updateBounds", at = @At("HEAD"))
