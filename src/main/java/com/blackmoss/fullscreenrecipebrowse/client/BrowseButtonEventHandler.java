@@ -14,7 +14,7 @@ import org.lwjgl.glfw.GLFW;
 @EventBusSubscriber(modid = FullScreenRecipeBrowse.MODID, value = Dist.CLIENT)
 public final class BrowseButtonEventHandler {
     @SubscribeEvent(priority = EventPriority.LOWEST)
-    public static void onRenderForeground(ScreenEvent.Render.Foreground event) {
+    public static void onRenderForeground(ScreenEvent.Render.Post event) {
         BrowseButton.render(
                 event.getScreen(),
                 event.getGuiGraphics(),

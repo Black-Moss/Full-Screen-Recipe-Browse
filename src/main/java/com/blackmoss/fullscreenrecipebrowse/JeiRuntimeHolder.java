@@ -6,7 +6,7 @@ import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.runtime.IJeiRuntime;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -29,7 +29,7 @@ public final class JeiRuntimeHolder implements IModPlugin {
     }
 
     @Override
-    public @NonNull Identifier getPluginUid() {
+    public @NonNull ResourceLocation getPluginUid() {
         return FullScreenRecipeBrowse.identifier("jei_runtime_holder");
     }
 
