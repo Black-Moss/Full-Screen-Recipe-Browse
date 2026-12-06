@@ -1,5 +1,5 @@
 plugins {
-	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'fabric-loom' version "${loom_version}"
 	id 'maven-publish'
 }
 
@@ -18,6 +18,11 @@ repositories {
 		name = 'Curse Maven'
 		url = 'https://cursemaven.com'
 	}
+
+	maven {
+		name = 'Sponge'
+		url = 'https://repo.spongepowered.org/repository/maven-public/'
+	}
 }
 
 loom {
@@ -33,18 +38,24 @@ loom {
 
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	compileOnly "org.spongepowered:mixin:0.8.5"
+
+	// Mezz Config
+	compileOnly("net.mezzdev.config:mezz_config-${minecraft_version}-config-api:0.7.1")
+	modLocalRuntime("net.mezzdev.config:mezz_config-${minecraft_version}-fabric:0.7.1")
 
 	// JEI
-	compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
-	compileOnly "mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}"
-	compileOnly "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}"
-	runtimeOnly "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}"
+	modCompileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+	modCompileOnly "mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}"
+	modCompileOnly "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}"
+	modRuntimeOnly "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}"
 }
 
-processResources {
-	def version = project.version
+tasks.withType(ProcessResources).configureEach {
+	def version = project.mod_version
 	inputs.property "version", version
 
 	filesMatching("fabric.mod.json") {
@@ -53,14 +64,18 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-	it.options.release = 25
+	it.options.release = 21
 }
 
 java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+
 	withSourcesJar()
 
-	sourceCompatibility = JavaVersion.VERSION_25
-	targetCompatibility = JavaVersion.VERSION_25
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
 }
 
 jar {

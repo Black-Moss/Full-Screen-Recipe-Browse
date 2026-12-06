@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(targets = "mezz.jei.gui.overlay.IngredientListOverlayLayout")
 public final class IngredientListOverlayLayoutMixin {
-    @ModifyVariable(method = "isSearchBarCentered", at = @At("HEAD"), argsOnly = true, name = "centerSearchBarEnabled")
+    @ModifyVariable(method = "isSearchBarCentered", at = @At("HEAD"), argsOnly = true, index = 0)
     private static boolean fullscreenStandardSearch(boolean centerSearchBarEnabled) {
         if (FullScreenState.isActive()) {
             return false;

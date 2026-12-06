@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(IngredientGridWithNavigationLayout.class)
 public final class IngredientGridWithNavigationLayoutMixin {
-    @ModifyVariable(method = "shrinkToFit", at = @At("HEAD"), argsOnly = true, name = "ingredientCount")
+    @ModifyVariable(method = "shrinkToFit", at = @At("HEAD"), argsOnly = true, index = 3)
     private int fullscreenNoShrink(int ingredientCount) {
         if (FullScreenState.isActive()) {
             return Integer.MAX_VALUE;
