@@ -1,9 +1,10 @@
 package com.blackmoss.fullscreenrecipebrowse;
 
 import net.minecraft.resources.ResourceLocation;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.Mod;
 
-@Mod(FullScreenRecipeBrowse.MODID)
+@Mod(value = FullScreenRecipeBrowse.MODID, dist = Dist.CLIENT)
 public class FullScreenRecipeBrowse {
     public static final String MODID = "fullscreenrecipebrowse";
 
