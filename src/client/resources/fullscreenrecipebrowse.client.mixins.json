@@ -2,12 +2,14 @@
   "required": true,
   "package": "com.blackmoss.fullscreenrecipebrowse.mixin",
   "compatibilityLevel": "JAVA_25",
-  "mixins": [
+  "minVersion": "0.8.5",
+  "client": [
     "BookmarkOverlayMixin",
     "IngredientGridLayoutMixin",
     "IngredientGridWithNavigationLayoutMixin",
     "IngredientListOverlayLayoutMixin",
-    "RecipesGuiMixin"
+    "RecipesGuiMixin",
+    "ScreenRenderMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "fullscreenrecipebrowse",
+  "version": "${version}",
+  "name": "Full Screen Recipe Browse",
+  "description": "Full screen display of recipe browse.",
+  "authors": [
+    "Black_Moss"
+  ],
+  "contact": {
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/full-screen-recipe-browse",
+    "sources": "https://github.com/Black-Moss/Full-Screen-Recipe-Browse"
+  },
+  "license": "LGPL-3.0",
+  "icon": "logo.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.blackmoss.fullscreenrecipebrowse.FullScreenRecipeBrowse"
+    ],
+    "jei_mod_plugin": [
+      "com.blackmoss.fullscreenrecipebrowse.JeiRuntimeHolder"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "fullscreenrecipebrowse.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.1.2",
+    "java": ">=25",
+    "fabric-api": "*",
+    "jei": "*"
+  }
+}
